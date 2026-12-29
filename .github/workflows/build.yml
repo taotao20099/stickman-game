@@ -1,0 +1,20 @@
+name: Build GBA ROM
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ROM
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stickman_rpg_gba
+          path: stickman_rpg.gba
